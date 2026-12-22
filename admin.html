@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ulense admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,900&family=Sora:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, plain upload desk for the site owner
+   IDEA the studio's own back office, same ink and paper as the site
+   PICTURE the upload card itself, with a live thumbnail of the chosen video
+   COLOUR white, ink #121212, grey lines, red star only in the wordmark
+   TYPE Pacifico wordmark, Sora 800 headings, Inter text
+   LAYOUT one column: sign in, then upload card, then the list of uploaded videos */
+:root{color-scheme:light;--ink:#121212;--mut:#5d5d5a;--line:#e4e4e0;--bg:#f6f6f3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:24px max(16px,4vw) 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.logo{font:900 22px Archivo,sans-serif;font-stretch:112%;letter-spacing:.02em;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:9px}
+.logo b{width:12px;height:12px;border-radius:50%;background:#ff4a2a}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mem{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;justify-items:start}
+.mem .ph{width:100%;aspect-ratio:4/5;border-radius:8px;background:#1c1f23 center 25%/cover no-repeat;display:grid;place-items:center;color:#5d5d5a;font:900 40px Archivo,sans-serif}
+.mem h3{font:600 16px Inter;margin:0}
+.mem input{display:none}
+@media(max-width:600px){.team{grid-template-columns:minmax(0,1fr)}}
+h1{font:800 clamp(28px,5vw,38px)/1.1 Sora,sans-serif;letter-spacing:-.03em;margin:0 0 6px}
+h2{font:800 22px/1.2 Sora,sans-serif;margin:0 0 14px}
+p{margin:0}
+.mut{color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,28px);margin-top:18px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select,textarea{font:16px Inter,sans-serif;padding:11px 12px;border:1.5px solid #cfcfca;border-radius:9px;background:#fff;color:var(--ink);width:100%;min-height:44px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #2f6bff;outline-offset:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.full{grid-column:1/-1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:600 15px Inter;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.small{min-height:36px;padding:6px 14px;font-size:14px}
+.drop{border:2px dashed #cfcfca;border-radius:12px;padding:22px;text-align:center;cursor:pointer;display:grid;gap:6px;place-items:center}
+.drop.on{border-color:var(--ink);background:#fafaf7}
+.drop input{display:none}
+.preview{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:center}
+.preview img{width:180px;border-radius:8px;background:#111;display:block}
+.bar{height:10px;background:#eee;border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .2s}
+.msg{margin-top:12px;font-weight:600}
+.msg.err{color:#b42318}.msg.ok{color:#067647}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.row:first-child{border-top:0;padding-top:0}
+.row img{width:96px;height:60px;object-fit:cover;border-radius:6px;background:#111}
+.row h3{font:600 15px Inter;margin:0}
+.row p{font-size:13px;color:var(--mut)}
+.empty{color:var(--mut)}
+[hidden]{display:none!important}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.preview{grid-template-columns:minmax(0,1fr)}.preview img{width:100%}.row{grid-template-columns:72px minmax(0,1fr)}.row img{width:72px;height:48px}.row .btn{grid-column:1/-1;justify-self:start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="/"><b></b>ULENSE</a>
+    <a class="btn ghost small" href="/" target="_blank" rel="noopener">View website</a>
+  </header>
+
+  <section id="login" class="card">
+    <h1>Admin</h1>
+    <p class="mut">Sign in to add videos and team photos on the Ulense website.</p>
+    <form id="lf" style="display:grid;gap:14px;margin-top:18px">
+      <label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+      <div><button class="btn" type="submit">Sign in</button></div>
+      <p class="msg err" id="lmsg" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <h1>Add a video</h1>
+    <p class="mut">It shows on the website in its category as soon as it finishes uploading.</p>
+    <section class="card">
+      <form id="uf" class="grid" novalidate>
+        <div class="full">
+          <label class="drop" id="drop" for="file">
+            <input id="file" type="file" accept="video/mp4,video/quicktime,video/webm">
+            <b>Choose a video</b>
+            <span class="mut" id="dropnote">MP4, MOV or WebM, up to 500 MB. Tap or drag it here.</span>
+          </label>
+        </div>
+        <div class="full preview" id="pv" hidden>
+          <img id="thumb" alt="Thumbnail of the chosen video">
+          <div>
+            <p id="meta" style="font-weight:600"></p>
+            <p class="mut" style="font-size:14px">The thumbnail is taken from the video. Pick your own below if you prefer.</p>
+          </div>
+        </div>
+        <label class="full">Title<input id="t" maxlength="120" required placeholder="e.g. FACES at MTE 4.0"></label>
+        <label>Client and type<input id="c" maxlength="140" placeholder="e.g. MTE 4.0 · event highlights"></label>
+        <label>Category<select id="k">
+          <option>Cinematography</option>
+          <option>Event coverage</option>
+          <option>Edits and reels</option>
+          <option>Campaigns and comms</option>
+        </select></label>
+        <label class="full">Own thumbnail (optional)<input id="pfile" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <div class="full"><button class="btn" id="go" type="submit" disabled>Upload video</button></div>
+        <div class="full" id="prog" hidden><div class="bar"><i id="bari"></i></div><p class="mut" id="ptext" style="margin-top:6px;font-size:14px"></p></div>
+        <p class="full msg" id="umsg" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Videos added here</h2>
+      <div class="list" id="list"><p class="empty">Loading…</p></div>
+      
+    </section>
+    <section class="card">
+      <h2>Team photos</h2>
+      <p class="mut" style="margin-bottom:14px">Shown in the team section. Portrait photos work best.</p>
+      <div class="team">
+        <div class="mem" data-m="uwaymir"><div class="ph">U</div><h3>Uwaymir</h3><label class="btn small">Choose photo<input type="file" accept="image/jpeg,image/png,image/webp"></label><p class="mut st" style="font-size:13px"></p></div>
+        <div class="mem" data-m="alkhayr"><div class="ph">A</div><h3>Alkhayr Adeyemi</h3><label class="btn small">Choose photo<input type="file" accept="image/jpeg,image/png,image/webp"></label><p class="mut st" style="font-size:13px"></p></div>
+      </div>
+    </section>
+    <p style="margin-top:18px"><button class="btn ghost small" id="out" type="button">Sign out</button></p>
+  </div>
+</div>
+
+<script type="module">
+import { upload } from 'https://esm.sh/@vercel/blob@1/client';
+{
+const $=id=>document.getElementById(id);
+let PW='';
+try{PW=sessionStorage.getItem('ulense-pw')||''}catch(e){}
+const api=(body)=>fetch('/api/videos',{method:'POST',headers:{'content-type':'application/json','x-admin-password':PW},body:JSON.stringify(body)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Something went wrong');return j});
+
+async function enter(){
+  try{await api({action:'check'});$('login').hidden=true;$('app').hidden=false;loadList();loadTeam()}
+  catch(e){$('lmsg').textContent=PW?'That password is not right.':'';$('login').hidden=false;$('app').hidden=true}
+}
+$('lf').addEventListener('submit',e=>{e.preventDefault();PW=$('pw').value;try{sessionStorage.setItem('ulense-pw',PW)}catch(e){}enter()});
+$('out').onclick=()=>{PW='';try{sessionStorage.removeItem('ulense-pw')}catch(e){}$('pw').value='';enter()};
+if(PW)enter();
+
+// list of uploaded videos
+async function loadList(){
+  const L=$('list');
+  try{
+    const vids=await fetch('/api/videos',{cache:'no-store'}).then(r=>r.json());
+    L.innerHTML='';
+    if(!vids.length){L.innerHTML='<p class="empty">Nothing added yet.</p>';return}
+    vids.slice().reverse().forEach(v=>{
+      const row=document.createElement('div');row.className='row';
+      const img=document.createElement('img');img.alt='';if(v.poster)img.src=v.poster;
+      const d=document.createElement('div');const h=document.createElement('h3');h.textContent=v.t;const p=document.createElement('p');p.textContent=`${v.k}${v.c?' · '+v.c:''}${v.d?' · '+v.d:''}`;d.append(h,p);
+      const b=document.createElement('button');b.type='button';b.className='btn ghost small';b.textContent='Remove';
+      b.onclick=async()=>{if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to remove';return}
+        b.disabled=true;try{await api({action:'delete',id:v.id});loadList()}catch(e){b.textContent=e.message}};
+      row.append(img,d,b);L.append(row);
+    });
+  }catch(e){L.innerHTML='<p class="empty">Could not load the list.</p>'}
+}
+
+// team photos
+async function loadTeam(){
+  try{const s=await fetch('/api/site',{cache:'no-store'}).then(r=>r.json());
+    document.querySelectorAll('.mem').forEach(m=>{const u=s.team&&s.team[m.dataset.m],ph=m.querySelector('.ph');
+      if(u){ph.style.backgroundImage=`url("${encodeURI(u)}")`;ph.textContent=''}})}catch(e){}
+}
+document.querySelectorAll('.mem input').forEach(inp=>inp.addEventListener('change',async()=>{
+  const m=inp.closest('.mem'),st=m.querySelector('.st'),f=inp.files[0];if(!f)return;
+  st.textContent='Uploading…';
+  try{
+    const b=await upload(`team/${m.dataset.m}.${(f.type.split('/')[1]||'jpg').replace('jpeg','jpg')}`,f,{access:'public',handleUploadUrl:'/api/upload',clientPayload:JSON.stringify({password:PW}),contentType:f.type});
+    const r=await fetch('/api/site',{method:'POST',headers:{'content-type':'application/json','x-admin-password':PW},body:JSON.stringify({action:'setPhoto',member:m.dataset.m,url:b.url})});
+    if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error||'Could not save');
+    st.textContent='Saved. It is on the website now.';loadTeam();
+  }catch(e){st.textContent='Upload failed: '+e.message}
+  inp.value='';
+}));
+
+// choosing a video: read its length and shape, grab a thumbnail
+let file=null,meta=null,autoThumb=null;
+const fmt=s=>{s=Math.round(s);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+function pick(f){
+  if(!f)return;file=f;$('go').disabled=true;$('umsg').textContent='';$('dropnote').textContent=f.name;
+  const url=URL.createObjectURL(f),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;
+  v.onloadedmetadata=()=>{meta={d:fmt(v.duration),w:v.videoWidth,h:v.videoHeight};v.currentTime=Math.min(1.5,v.duration/3)};
+  v.onseeked=()=>{
+    const W=720,H=Math.round(W*meta.h/meta.w)||405,c=document.createElement('canvas');c.width=W;c.height=H;
+    c.getContext('2d').drawImage(v,0,0,W,H);
+    c.toBlob(b=>{autoThumb=b;$('thumb').src=URL.createObjectURL(b);$('pv').hidden=false;
+      const shape=meta.h>meta.w*1.2?'vertical':Math.abs(meta.h-meta.w)<meta.w*.2?'square':'wide';
+      $('meta').textContent=`${meta.d} · ${shape} (${meta.w}×${meta.h})`;
+      if(shape!=='wide'&&$('k').value==='Cinematography')$('k').value='Edits and reels';
+      if(!$('t').value)$('t').value=f.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+      $('go').disabled=false;URL.revokeObjectURL(url)},'image/jpeg',.82);
+  };
+  v.onerror=()=>{$('umsg').className='full msg err';$('umsg').textContent='This browser cannot read that video. Try an MP4.';meta={d:'',w:16,h:9};$('go').disabled=false};
+}
+$('file').addEventListener('change',e=>pick(e.target.files[0]));
+const drop=$('drop');
+['dragenter','dragover'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(n=>drop.addEventListener(n,e=>{e.preventDefault();drop.classList.remove('on')}));
+drop.addEventListener('drop',e=>pick(e.dataTransfer.files[0]));
+
+// upload: video and thumbnail go straight to Vercel Blob, then the entry is saved
+$('uf').addEventListener('submit',async e=>{
+  e.preventDefault();const m=$('umsg');m.className='full msg';m.textContent='';
+  if(!file){m.className='full msg err';m.textContent='Choose a video first.';return}
+  if(!$('t').value.trim()){m.className='full msg err';m.textContent='Give the video a title.';$('t').focus();return}
+  $('go').disabled=true;$('prog').hidden=false;
+  const payload=JSON.stringify({password:PW});
+  const safe=s=>s.toLowerCase().replace(/[^a-z0-9.]+/g,'-').replace(/^-|-$/g,'')||'file';
+  try{
+    $('ptext').textContent='Uploading video…';
+    const vb=await upload(`videos/${safe(file.name)}`,file,{access:'public',handleUploadUrl:'/api/upload',clientPayload:payload,multipart:file.size>50e6,
+      onUploadProgress:p=>{$('bari').style.width=p.percentage+'%';$('ptext').textContent=`Uploading video… ${Math.round(p.percentage)}%`}});
+    let poster='';const own=$('pfile').files[0],tb=own||autoThumb;
+    if(tb){$('ptext').textContent='Uploading thumbnail…';
+      const pb=await upload(`posters/${safe(file.name)}.jpg`,tb,{access:'public',handleUploadUrl:'/api/upload',clientPayload:payload,contentType:own?own.type:'image/jpeg'});poster=pb.url}
+    $('ptext').textContent='Saving…';
+    await api({action:'add',video:{src:vb.url,poster,t:$('t').value,c:$('c').value,k:$('k').value,d:meta?meta.d:'',tall:!!(meta&&meta.h>meta.w*1.2)}});
+    m.className='full msg ok';m.textContent=`Added. "${$('t').value.trim()}" is now on the website under ${$('k').value}.`;
+    $('uf').reset();file=null;autoThumb=null;$('pv').hidden=true;$('dropnote').textContent='MP4, MOV or WebM, up to 500 MB. Tap or drag it here.';
+    loadList();
+  }catch(err){m.className='full msg err';m.textContent=/password/i.test(err.message)?'Your sign-in has expired. Sign out and in again.':`Upload failed: ${err.message}`;$('go').disabled=false}
+  finally{$('prog').hidden=true;$('bari').style.width='0'}
+});
+}
+</script>
+</body>
+</html>
