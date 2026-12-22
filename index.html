@@ -167,17 +167,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 
 <section class="band" id="team" style="padding-top:0"><div class="wrap">
   <h2>The team</h2>
-  <p class="lead">Two founders, one behind the camera and one behind the edit, working on every project together.</p>
+  <p class="lead">Two founders who both shoot and edit, so the people filming your story are the people finishing it.</p>
   <div class="team">
-    <article class="mem"><div class="ph" id="ph-uwaymir"><b>U</b></div><div class="txt"><p class="role">Co-founder · Cinematography</p><h3>Uwaymir</h3><p>Leads the shoot: planning shots, lighting and camera so every frame is worth keeping.</p></div></article>
-    <article class="mem"><div class="ph" id="ph-alkhayr"><b>A</b></div><div class="txt"><p class="role">Co-founder · Editing and motion</p><h3>Alkhayr Adeyemi</h3><p>Leads the edit: story, pacing, colour, sound and motion graphics, so the footage lands.</p></div></article>
+    <article class="mem"><div class="ph" id="ph-uwaymir"><b>U</b></div><div class="txt"><p class="role">Co-founder · Cinematographer and video editor</p><h3>Uwaymir Sherifdeen</h3><p>Plans and shoots every frame, then shapes it in the edit, from lighting and camera to the final cut.</p></div></article>
+    <article class="mem"><div class="ph" id="ph-alkhayr"><b>A</b></div><div class="txt"><p class="role">Co-founder · Cinematographer, photographer, video editor and motion graphics designer</p><h3>Alkhayr Adeyemi</h3><p>Shoots video and stills, then brings it together in the edit with story, pacing, colour, sound and motion graphics.</p></div></article>
   </div>
 </div></section>
 
 <section class="band" id="contact" style="padding-top:0"><div class="wrap">
   <div class="contact">
     <div><h2>Tell us what you want to film</h2><p class="lead">Share the date, the place and what the video is for. We'll come back with a plan and a quote.</p>
-      <div class="row"><a class="btn" href="mailto:sherifuwaymir@gmail.com?subject=Shoot%20enquiry%20for%20Ulense">Email us</a></div></div>
+      <div class="row"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/2347045644886?text=Hi%20Ulense%2C%20I%20would%20like%20to%20book%20a%20shoot.">Chat on WhatsApp</a><a class="btn ghost" href="mailto:sherifuwaymir@gmail.com?subject=Shoot%20enquiry%20for%20Ulense">Email us</a></div></div>
     <div class="reach">
       <a class="big" href="mailto:sherifuwaymir@gmail.com"><span>Email</span>sherifuwaymir@gmail.com</a>
       <a class="big" id="wa" hidden target="_blank" rel="noopener"><span>WhatsApp</span><b id="wan" style="font:inherit"></b></a>
@@ -192,12 +192,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 <script>
 {
 // Uwaymir's WhatsApp in international form, e.g. "2348012345678"; the link shows once it is filled in
-const WHATSAPP="";
+const WHATSAPP="2347045644886";
 const CATS=["Cinematography","Event coverage","Edits and reels","Campaigns and comms"];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-if(WHATSAPP){const a=document.getElementById('wa');a.hidden=false;a.href='https://wa.me/'+WHATSAPP;document.getElementById('wan').textContent='+'+WHATSAPP}
+if(WHATSAPP){const a=document.getElementById('wa');a.hidden=false;a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent('Hi Ulense, I would like to book a shoot.');document.getElementById('wan').textContent='0704 564 4886'}
 
 // iris: eight blades that open and close slowly
 const iris=document.getElementById('iris');
@@ -245,7 +245,7 @@ fetch('/api/videos').then(r=>r.ok?r.json():[]).then(list=>{
 // team photos set from the upload portal
 fetch('/api/site').then(r=>r.ok?r.json():{}).then(s=>{
   const team=(s&&s.team)||{};
-  for(const id of ['alkhayr','uwaymir']){const u=team[id];if(typeof u==='string'&&/^https:\/\//.test(u)){const ph=document.getElementById('ph-'+id),img=document.createElement('img');img.alt=id==='alkhayr'?'Alkhayr Adeyemi':'Uwaymir';img.src=u;ph.appendChild(img)}}
+  for(const id of ['alkhayr','uwaymir']){const u=team[id];if(typeof u==='string'&&/^https:\/\//.test(u)){const ph=document.getElementById('ph-'+id),img=document.createElement('img');img.alt=id==='alkhayr'?'Alkhayr Adeyemi':'Uwaymir Sherifdeen';img.src=u;ph.appendChild(img)}}
 }).catch(()=>{});
 
 // player
